@@ -1,0 +1,1 @@
+Pagina radice di giancarlosacchi.github.io: rimanda a [Ciapachinze](https://giancarlosacchi.github.io/ciapachinze/) e ospita `.well-known/assetlinks.json`, il file con cui Android verifica l'app Android di Ciapachinze (Trusted Web Activity).

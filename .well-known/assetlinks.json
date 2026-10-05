@@ -1,0 +1,4 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": { "namespace": "android_app", "package_name": "it.ciapachinze.app", "sha256_cert_fingerprints": ["BA:FE:25:E5:02:F9:A7:4C:C6:47:E4:D1:7B:70:3A:24:8C:87:A3:11:DC:05:BE:75:15:3A:40:4B:49:60:1F:FE"] }
+}]
