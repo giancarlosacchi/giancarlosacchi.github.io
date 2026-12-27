@@ -112,7 +112,10 @@ button:focus-visible,input:focus-visible{outline:2px solid transparent;box-shado
 #cal.selecting .day:not(.sel) .n,#cal.selecting .day:not(.sel) .dots{opacity:.35}
 #cal.selecting .out .n{opacity:.15}
 .day.hit .n{box-shadow:0 0 0 3px #fff,0 0 0 6px #111114}
-.gfc{position:absolute;top:0;left:calc(50% + 4px);width:21px;height:21px;pointer-events:none;overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.4))}
+.gfc{position:absolute;top:3px;left:calc(50% + 4px);width:21px;height:21px;pointer-events:none;overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.4))}
+/* la domenica è sul bordo tondo del blocco: lì l'icona passa a sinistra del numero e il pallino evento a destra, così niente viene tagliato */
+.wk>:nth-child(7) .gfc{left:calc(50% - 30px);top:2px}
+.wk>:nth-child(7) .evd{left:calc(50% + 8px)}
 .ico-c{transform:rotate(-12deg)} .ico-t{transform:rotate(38deg)}
 .dots{position:absolute;left:0;right:0;bottom:3px;display:flex;gap:3px;justify-content:center;pointer-events:none}
 .dots i{display:block;flex:none;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 1.5px #fff}
@@ -166,7 +169,7 @@ button:focus-visible,input:focus-visible{outline:2px solid transparent;box-shado
 .evadd .btn{flex:none;height:56px;padding:0 18px;font-size:16px}
 .evin{display:block;flex:1;min-width:0;width:100%;height:56px;border:2px solid var(--line);border-radius:28px;background:var(--bg);color:var(--text);padding:0 20px;font:inherit;font-size:17px;font-weight:700;text-align:left}
 .sheet .evin:focus,.sheet .evin:focus-visible{outline:none;box-shadow:none;border-color:var(--text)}
-.evd{position:absolute;top:5px;left:calc(50% - 22px);width:9px;height:9px;border-radius:50%;background:#111114;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.evd{position:absolute;top:8px;left:calc(50% - 16px);width:8px;height:8px;border-radius:50%;background:#111114;box-shadow:0 0 0 2px #fff;pointer-events:none}
 .who{display:flex;align-items:center;gap:12px;width:100%;height:56px;border:0;border-radius:28px;background:var(--bg);color:var(--text);padding:0 14px 0 10px;margin-top:8px;font-size:17px;line-height:21px;font-weight:700;text-align:left}
 .who .av{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c);color:#fff;font-size:16px;line-height:1;font-weight:800}
 .who .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
