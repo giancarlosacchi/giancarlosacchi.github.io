@@ -82,7 +82,7 @@ button:focus-visible,input:focus-visible{outline:2px solid transparent;box-shado
 .month h2{font-size:24px;line-height:30px;font-weight:800;margin:0;padding:16px 0 10px;position:-webkit-sticky;position:sticky;top:var(--top,95px);z-index:4;background:var(--bg);text-align:center;text-transform:capitalize;letter-spacing:-.02em}
 /* ogni mese è un blocco unico: le settimane si toccano, senza spazi, e solo il blocco ha gli angoli tondi */
 /* il blocco ha lo stesso giallo dietro le fasce: se su schermi retina resta un filo tra due settimane, è giallo e non chiaro */
-.grid{border-radius:28px;overflow:hidden;isolation:isolate;background:var(--m-bg)}
+.grid{border-radius:28px;isolation:isolate;background:var(--m-bg)}
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--m-bg);color:var(--m-ink)}
 .wk[data-w="P"]{background:var(--p-bg);color:var(--p-ink)}
 .wk:first-child{border-top-left-radius:28px;border-top-right-radius:28px}
@@ -113,9 +113,7 @@ button:focus-visible,input:focus-visible{outline:2px solid transparent;box-shado
 #cal.selecting .out .n{opacity:.15}
 .day.hit .n{box-shadow:0 0 0 3px #fff,0 0 0 6px #111114}
 .gfc{position:absolute;top:3px;left:calc(50% + 4px);width:21px;height:21px;pointer-events:none;overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.4))}
-/* la domenica è sul bordo tondo del blocco: lì l'icona passa a sinistra del numero e il pallino evento a destra, così niente viene tagliato */
-.wk>:nth-child(7) .gfc{left:calc(50% - 30px);top:2px}
-.wk>:nth-child(7) .evd{left:calc(50% + 8px)}
+/* il blocco del mese non ritaglia: la domenica e negli angoli tondi l'icona può uscire un po' dal colore, ma resta sempre nello stesso punto */
 .ico-c{transform:rotate(-12deg)} .ico-t{transform:rotate(38deg)}
 .dots{position:absolute;left:0;right:0;bottom:3px;display:flex;gap:3px;justify-content:center;pointer-events:none}
 .dots i{display:block;flex:none;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 1.5px #fff}
