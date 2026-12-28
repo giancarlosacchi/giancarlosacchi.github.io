@@ -93,6 +93,9 @@ button:focus-visible,input:focus-visible{outline:2px solid transparent;box-shado
 .out .n{opacity:.32}
 .n{display:flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;line-height:34px;border-radius:50%;text-align:center;font-size:17px;font-weight:700;font-variant-numeric:proportional-nums;letter-spacing:0}
 .day.fest .n{background:#fff;color:var(--red);font-weight:800}
+/* cambio turno (promemoria): il numero prende il colore del turno opposto */
+.day.swap:not(.rest):not(.mine) .n{background:var(--p-bg);color:var(--p-ink);font-weight:800}
+.wk[data-w="P"] .day.swap:not(.rest):not(.mine) .n{background:var(--m-bg);color:var(--m-ink)}
 .day.rest .n{background:var(--red);color:#fff}
 .day.mine .n{background:repeating-linear-gradient(135deg,#fff 0 5px,#c9c9d1 5px 10px);color:#111114}
 /* anello di oggi: un bordo tondo vero (non outline, che sui vecchi iOS resta quadrato) */
@@ -127,7 +130,7 @@ button:focus-visible,input:focus-visible{outline:2px solid transparent;box-shado
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rb" x1="0" x2="1" y1="0" y2="0"><stop offset="50%" stop-color="#d3122f"/><stop offset="50%" stop-color="#0b2a5b"/></linearGradient></defs></svg>
 <main class="wrap">
   <p class="now M" id="now"></p>
-  <div class="slit"><span id="slit-l">Sposta il pomeriggio</span><button type="button" class="sl" data-sl="1" aria-label="Sposta il pomeriggio di una settimana">+1</button><button type="button" class="sl" data-sl="2" aria-label="Sposta il pomeriggio di due settimane">+2</button></div>
+  <div class="slit"><span id="slit-l">Sposta il pomeriggio</span><button type="button" class="sl" data-sl="1" aria-label="Sposta il pomeriggio di una settimana">+1</button></div>
   <div id="cal"></div>
 </main>
 <button class="found M" id="found" type="button" hidden></button>
@@ -142,7 +145,8 @@ button:focus-visible,input:focus-visible{outline:2px solid transparent;box-shado
 .chip{display:inline-block;margin:8px 6px 14px 0;padding:5px 12px;border-radius:999px;font-size:14px;line-height:18px;font-weight:700;text-align:center}
 .chip.R{background:var(--rest);color:var(--rest-ink)} .chip.H{background:var(--red);color:#fff}
 .lbl{font-size:13px;color:var(--muted);margin:0 0 6px}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);border-radius:999px;padding:4px;margin-bottom:4px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-radius:999px;padding:4px;margin-bottom:4px}
+.sheet .seg button{padding-left:2px;padding-right:2px;font-size:15px}
 .seg button{border:0;background:none;border-radius:999px;min-width:0;padding:12px 9px;font-size:16px;line-height:20px;font-weight:800;text-align:center;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.22)}
 .hero{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;border-radius:28px;padding:16px 18px;margin:0 0 12px;background:var(--text);color:var(--bg)}
@@ -168,6 +172,13 @@ button:focus-visible,input:focus-visible{outline:2px solid transparent;box-shado
 .evin{display:block;flex:1;min-width:0;width:100%;height:56px;border:2px solid var(--line);border-radius:28px;background:var(--bg);color:var(--text);padding:0 20px;font:inherit;font-size:17px;font-weight:700;text-align:left}
 .sheet .evin:focus,.sheet .evin:focus-visible{outline:none;box-shadow:none;border-color:var(--text)}
 .evd{position:absolute;top:8px;left:calc(50% - 16px);width:8px;height:8px;border-radius:50%;background:#111114;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.swapb{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;border:0;border-radius:32px;background:var(--bg);color:var(--text);padding:10px 14px 10px 20px;margin-top:8px;text-align:left}
+.swapb div{flex:1;min-width:0}
+.swapb b{display:block;font-size:17px;line-height:21px;font-weight:800}
+.swapb span{display:block;font-size:14px;line-height:18px;font-weight:600;opacity:.75}
+.swapb .ck{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;font-weight:800}
+.swapb.on.M{background:var(--m-bg);color:var(--m-ink)} .swapb.on.P{background:var(--p-bg);color:var(--p-ink)}
+.swapb.on .ck{border-color:transparent;background:#fff;color:#111114}
 .who{display:flex;align-items:center;gap:12px;width:100%;height:56px;border:0;border-radius:28px;background:var(--bg);color:var(--text);padding:0 14px 0 10px;margin-top:8px;font-size:17px;line-height:21px;font-weight:700;text-align:left}
 .who .av{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c);color:#fff;font-size:16px;line-height:1;font-weight:800}
 .who .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -205,7 +216,7 @@ const fmtShort=new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'short',time
 let state={staff:['Io','Collega 2','Collega 3','Collega 4','Collega 5'].map((name,i)=>({id:'s'+(i+1),name})),ferie:{},setup:false};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.staff)state=s}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
-state.eventi=state.eventi||{};
+state.eventi=state.eventi||{};state.cambio=state.cambio||{};
 // prima ogni giorno aveva un solo evento (testo): ora è un elenco
 for(const k in state.eventi)if(typeof state.eventi[k]==='string')state.eventi[k]=[state.eventi[k]];state.riposo=state.riposo||{};state.noRest=state.noRest||{};
 window.claude?.hot?.snapshot?.(()=>state);
@@ -280,7 +291,7 @@ function render(){
         // i giorni del mese prima o dopo riempiono la riga, sbiaditi e non toccabili
         if(t<first||t>last){html+=`<div class="out" aria-hidden="true"><span class="n">${num}</span></div>`;continue}
         const f=onFerie(t), mine=f.includes(me), r=onRest(t), rest=!mine&&r.includes(me);
-        const cls=['day',mine&&'mine',rest&&'rest',festa(t)&&'fest',t===today&&'today'].filter(Boolean).join(' ');
+        const cls=['day',mine&&'mine',rest&&'rest',festa(t)&&'fest',state.cambio[iso(t)]&&'swap',t===today&&'today'].filter(Boolean).join(' ');
         const dots=f.filter(id=>id!==me).map(id=>`<i style="background:${colorOf(id)}"></i>`).join('')+
           r.filter(id=>id!==me&&!f.includes(id)).map(id=>`<i class="o" style="border-color:${colorOf(id)}"></i>`).join('');
         html+=`<div class="${cls}" role="button" tabindex="0" data-t="${t}" aria-label="${fmtDay.format(t)}"><span class="n">${num}</span>${state.eventi[iso(t)]?.length?'<i class="evd"></i>':''}${partita(t)?ico(partita(t).casa,'gfc'):''}${dots?`<span class="dots">${dots}</span>`:''}</div>`;
@@ -328,15 +339,21 @@ function openDay(t,until=t,mode='F'){
   // eventi: più testi liberi per giorno; su un periodo si vedono quelli presenti in tutti i giorni scelti
   let evs=[...(state.eventi[iso(t)]||[])];
   for(let d=t+DAY;d<=until;d+=DAY)evs=evs.filter(x=>(state.eventi[iso(d)]||[]).includes(x));
-  const evCard=mode!=='E'?evs.map(x=>`<div class="ev"><i></i><span>${esc(x)}</span></div>`).join(''):'';
-  const body=mode==='E'
+  const evCard=mode!=='E'&&mode!=='C'?evs.map(x=>`<div class="ev"><i></i><span>${esc(x)}</span></div>`).join(''):'';
+  // cambio turno: solo un promemoria mio, giorno per giorno; il turno mostrato diventa quello opposto alla settimana
+  const altro=w=>w==='P'?'M':'P', nome=w=>w==='P'?'Pomeriggio':'Mattina';
+  let swAll=true;for(let d=t;d<=until;d+=DAY)if(!state.cambio[iso(d)])swAll=false;
+  const sw=n===1&&swAll, wkOra=sw?altro(wk):wk;
+  const swapBody=`<button type="button" class="swapb${swAll?' on '+(n===1?altro(wk):''):''}" id="swap" aria-pressed="${swAll}"><div><b>Cambio turno</b><span>${n===1?`Faccio ${nome(altro(wk)).toLowerCase()} invece di ${nome(wk).toLowerCase()}`:`Turno opposto per questi ${n} giorni`}</span></div><span class="ck">${swAll?'✓':''}</span></button>
+      <div class="acts"><button type="button" class="btn pri" id="done">Fatto</button></div>`;
+  const body=mode==='C'?swapBody:mode==='E'
     ?evs.map((x,i)=>`<div class="ev"><i></i><span>${esc(x)}</span><button type="button" class="evx" data-ev="${i}" aria-label="Elimina ${esc(x)}">×</button></div>`).join('')+
      `<div class="evadd"><input class="evin" id="evento" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="${evs.length?'Altro evento':'Scrivi l\'evento'}"><button type="button" class="btn pri" id="ev-ok">Aggiungi</button></div>
       <div class="acts"><button type="button" class="btn pri" id="done">Fatto</button></div>`
     :null;
   sheet.innerHTML=(n>1?`<div class="hero"><span>${n} giorni</span><b>${fmtShort.format(t)} – ${fmtShort.format(until)}</b></div>`
-      :`<div class="hero ${wk}"><span>${fmtDay.format(t)}</span><b>${wk==='P'?'Pomeriggio':'Mattina'}</b>${festa(t)?`<em>${festa(t)}</em>`:''}</div>`)+match+evCard+
-    `<div class="seg"><button type="button" data-mode="F" aria-pressed="${mode==='F'}">Ferie</button><button type="button" data-mode="R" aria-pressed="${mode==='R'}">Riposo</button><button type="button" data-mode="E" aria-pressed="${mode==='E'}">Evento</button></div>`+
+      :`<div class="hero ${wkOra}"><span>${fmtDay.format(t)}</span><b>${nome(wkOra)}</b>${sw?'<em>Cambio turno</em>':''}${festa(t)?`<em>${festa(t)}</em>`:''}</div>`)+match+evCard+
+    `<div class="seg"><button type="button" data-mode="F" aria-pressed="${mode==='F'}">Ferie</button><button type="button" data-mode="R" aria-pressed="${mode==='R'}">Riposo</button><button type="button" data-mode="E" aria-pressed="${mode==='E'}">Evento</button><button type="button" data-mode="C" aria-pressed="${mode==='C'}">Cambio</button></div>`+
     (body!==null?body:state.staff.map(p=>{const on=all(p.id);return `<button type="button" class="who ${mode}${on?' on':''}${p.id===me?' me':''}" style="--c:${colorOf(p.id)}" data-id="${p.id}" aria-pressed="${on}"><span class="av">${esc((p.name.trim()[0]||'?').toUpperCase())}</span><span class="nm">${esc(p.name)}</span><span class="ck">${on?'✓':''}</span></button>`}).join('')+
     `<div class="acts"><button type="button" class="btn pri" id="done">Fatto</button></div>`);
   const addEv=txt=>{
@@ -353,6 +370,7 @@ function openDay(t,until=t,mode='F'){
   sheet.onclick=e=>{
     const r=e.target.closest('.who'), m=e.target.closest('[data-mode]');
     if(m)openDay(t,until,m.dataset.mode);
+    else if(e.target.closest('#swap')){for(let d=t;d<=until;d+=DAY){swAll?delete state.cambio[iso(d)]:state.cambio[iso(d)]=true}save();openDay(t,until,'C')}
     else if(e.target.id==='ev-ok')addEv(document.getElementById('evento').value.trim());
     else if(e.target.dataset.ev)delEv(evs[+e.target.dataset.ev]);
     else if(r){const id=r.dataset.id, off=all(id);
@@ -473,9 +491,9 @@ cerca.onchange=()=>{
   const t=Date.parse(cerca.value);
   hideFound();clearTimeout(foundTimer);
   if(!(t>=START&&t<=END))return;
-  const w=shift(t).week;
+  const cambio=!!state.cambio[iso(t)], w0=shift(t).week, w=cambio?(w0==='P'?'M':'P'):w0;
   found.className='found '+w;found.hidden=false;
-  found.innerHTML=`<span>${fmtDay.format(t)}${festa(t)?' · '+festa(t):''}</span><b>${w==='P'?'Pomeriggio':'Mattina'}</b>`;
+  found.innerHTML=`<span>${fmtDay.format(t)}${festa(t)?' · '+festa(t):''}${cambio?' · cambio turno':''}</span><b>${w==='P'?'Pomeriggio':'Mattina'}</b>`;
   const c=document.querySelector(`.day[data-t="${t}"]`);
   c?.classList.add('hit');c?.scrollIntoView({block:'center',behavior:'smooth'});
   foundTimer=setTimeout(hideFound,8000);
